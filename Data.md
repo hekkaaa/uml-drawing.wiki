@@ -7,7 +7,7 @@
 ***
 
 # Методы работы с БД:
-### Get
+## Get
 - `GetInfo()`
 ## Set
 - `SetInfo()`
