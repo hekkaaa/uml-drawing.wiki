@@ -27,7 +27,7 @@ Database (папка)
    - defaultElem.csv
 
 ### Пример хранения элементов
-![](https://disk.yandex.ru/i/OgQOzQJ_umagGw)
+[ТЫК](https://disk.yandex.ru/i/OgQOzQJ_umagGw)
 
 
 
