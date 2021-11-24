@@ -15,7 +15,7 @@
 - `CreateElement()` - создание элемента.
 - `CreateProject()` - создаем схему проекта.
 
-## Логика хранения:
+# Логика хранения:
 Database (папка)
  - name_project1 (папка)
    - elem.csv 
@@ -26,7 +26,7 @@ Database (папка)
  - defaultElem (папка)
    - defaultElem.csv
 
-### Пример хранения элементов
+## Пример хранения элементов
 [ТЫК](https://disk.yandex.ru/i/OgQOzQJ_umagGw)
 
 
