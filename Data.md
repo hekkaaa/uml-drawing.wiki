@@ -6,12 +6,29 @@
 
 ***
 
-# Методы работы с БД:
+# API Методы работы с БД:
 ## Get
-- `GetInfo()`
+- `GetInfo()` - с помощью перезагрузок ищем информацию в таблице по **схеме** или конкретному **элементу**.
 ## Set
-- `SetInfo()`
-## Select
-- `SelectInfo()`
+- `SetInfo()` - с помощью перезагрузок внесение изменений в схему или данные по объекту
+## Create
+- `CreateElement()` - создание элемента.
+- `CreateProject()` - создаем схему проекта.
+
+## Логика хранения:
+Database (папка)
+ - name_project1 (папка)
+   - elem.csv 
+
+ - ** (other project)
+    
+
+ - defaultElem (папка)
+   - defaultElem.csv
+
+### Пример хранения элементов
+![](https://disk.yandex.ru/i/OgQOzQJ_umagGw)
+
+
 
 Please stand by...
