@@ -8,13 +8,13 @@
 
 - `CreateElement()` - создание элемента для GUI.
 - `CreateProj()` - Создает экземпляр класса для хранения элементов.
-
+- `RemoveElem(LiveData obj, int id)` - Удаляем объект по его ID в проекте.
 ***
 НЕ РЕАЛИЗОВАННО:
 
 - `GetInfo()` - с помощью перезагрузок ищем информацию в таблице по **схеме** или конкретному **элементу**.
 - `SetInfo()` - с помощью перезагрузок внесение изменений в схему или данные по объекту
-- `LoadProject()` - Загрузка сохранённого проекта проекта.
+- `LoadProject()` - Загрузка сохранённого проекта проекта. [**public**, return **true** or **Exception**]
 
 
 
@@ -49,8 +49,10 @@ Console.WriteLine(s.LiveDataProjects[0].name);
 
 
 ### `CreateElem()` [NOstatic]
-- `CreateElem()` - создает экземпляр класса `LiveDataElem `и возвращает его. [**public**, return **LiveDataElem**]
+создает экземпляр класса `LiveDataElem `и возвращает его. [**public**, return **LiveDataElem**]
 
+### `RemoveElem(LiveData obj, int id)`[NOstatic]
+Нужно обязательно прокинуть экземпляр класса проекта. Далее метод ломится в класс `LiveData` => метод `RemoveEl(int id)`, он циклом проходит по всем элементам пока не найдет указанный id или не найдет. Далее возвращает bool true или exception (если элемента нет).
 
 ***
 
@@ -70,6 +72,9 @@ Console.WriteLine(s.LiveDataProjects[0].name);
 
 ### Свойства:
 - LiveDataProjects - обращается к `_liveDataProjects `.
+
+### Методы:
+- `RemoveEl(int id)` - удаляет по указанному ID элемент в экземпляре проекта. Возвращает **true** или **Exception**. Вызывается из `ApiData.RemoveElem(LiveData obj, int id)`. [**internal**, return **bool**]
 
 ## class `LiveDataElem` [Nostatic]
 ***
