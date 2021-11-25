@@ -66,4 +66,4 @@
 * Set(BlockComponentRequest): IComponent
 * Set(ArrowComponentRequest): IComponent - при изменении объекта передает обновленный объект.
 
-![Диаграмма первоначальный вариант](https://disk.yandex.ru/i/--_Ebw6R_cI5-Q)
+[Диаграмма первоначальный вариант](https://disk.yandex.ru/i/--_Ebw6R_cI5-Q)
