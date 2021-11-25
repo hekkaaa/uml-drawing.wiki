@@ -105,14 +105,9 @@ _string text { get; set; }_
 
 # Логика хранения:
 Database (папка)
- - name_project1 (папка)
-   - elem.csv 
-
- - ** (other project)
-    
-
- - defaultElem (папка)
-   - defaultElem.csv
+- name_project1.json (имя файла и есть имя проекта)
+- ** (other project)
+- defaultElem.json (стандартные элементы)
 
 ## Пример хранения элементов
 [ТЫК](https://disk.yandex.ru/i/OgQOzQJ_umagGw)
