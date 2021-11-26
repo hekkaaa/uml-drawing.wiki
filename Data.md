@@ -114,6 +114,14 @@ _string text { get; set; }_
 - `LoadJson(string namefile)` -  принимает название файла который нужно прочитать и распарсить. [**internal**, return **LiveData**]
 - `SaveJson(LiveData obj)` -  принимает объект текущего проекта, проходит циклом ко листу хранящимся в тем объектам и сохраняет это все в JSON файл [**internal**, return **LiveData**]
 
+
+## class `CreateId` [static]
+### Методы:
+- `CreaterId(LiveData obj)` - принимает обьект с которого нужно узнать свободный id. Смотрит последний ID в элементе который содержится в поле экземпляра класса obj и просто делает +1. [**internal**, return **LiveData**]
+
+
+***
+
 # Логика хранения:
 Database (папка)
 - name_project1.json (имя файла и есть имя проекта)
