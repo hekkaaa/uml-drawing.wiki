@@ -108,6 +108,12 @@ _Type typefont { get; set; }_
 
 _string text { get; set; }_
 
+
+## class `WorkJson` [static]
+### Методы:
+- `LoadJson(string namefile)` -  принимает название файла который нужно прочитать и распарсить. [**internal**, return **LiveData**]
+- `SaveJson(LiveData obj)` -  принимает объект текущего проекта, проходит циклом ко листу хранящимся в тем объектам и сохраняет это все в JSON файл [**internal**, return **LiveData**]
+
 # Логика хранения:
 Database (папка)
 - name_project1.json (имя файла и есть имя проекта)
