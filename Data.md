@@ -54,6 +54,11 @@ Console.WriteLine(s.LiveDataProjects[0].name);
 ### `RemoveElem(LiveData obj, int id)`[NOstatic]
 Нужно обязательно прокинуть экземпляр класса проекта. Далее метод ломится в класс `LiveData` => метод `RemoveEl(int id)`, он циклом проходит по всем элементам пока не найдет указанный id или не найдет. Далее возвращает bool true или exception (если элемента нет). [**public**, return **true** or **Exception**]
 
+### `AddElement(LiveData obj, LiveDataElem obj2)` [NOstatic]
+Добавляем указанный элемент в указанный объект. Ищет свободный id в переданном проекте (**obj**) через `CreateId.CreaterId(obj)` и назначает цифру `_id` в **obj2**.
+Далее обращается к методу проекта `AddEl()` добавляя элемент в поле `_listObjectFigure`.
+
+
 ***
 
 # Библиотека BlackBOX
