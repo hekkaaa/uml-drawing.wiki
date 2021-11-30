@@ -119,14 +119,8 @@ _string text { get; set; }_
 ***
 
 # Логика хранения:
-Database (папка)
-- name_project1.json (имя файла и есть имя проекта)
-- ** (other project)
-- defaultElem.json (стандартные элементы)
+Создается файла project при создании первого проекта рядом с exe файлом. _name_project1.json_ (имя файла и есть имя проекта)
 
-## Пример хранения элементов
+
+## Тут будет UML схема работы.
 [ТЫК](https://disk.yandex.ru/i/OgQOzQJ_umagGw)
-
-
-
-Please stand by...
