@@ -122,8 +122,12 @@ _string text { get; set; }_
 
 ## class `CreateId` [static]
 ### Методы:
-- `CreaterId(LiveData obj)` - принимает обьект с которого нужно узнать свободный id. Обращается к последнему хранимой фигуре в переданном классе obj, смотрит его _id и просто делает +1 присваивая новому элементу эту цифру. [**internal**, return **LiveData**]
+- `CreaterId(LiveData obj)` - принимает объект с которого нужно узнать свободный id. Обращается к последнему хранимой фигуре в переданном классе obj, смотрит его _id и просто делает +1 присваивая новому элементу эту цифру. [**internal**, return **LiveData**]
 
+## class `SystemFiles` [static]
+### Методы:
+- `CheckDirectory()` - Проверяет есть ли папка project в директории где запускается exe файл. [**public**, return **bool**]
+- `CreateDirectoryProject(bool obj)` - Читает bool. Если прилетает false создает в папку "project" в директории рядом с exe. [**public**, return **bool**]
 
 ***
 
