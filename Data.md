@@ -23,7 +23,7 @@
 
 
 ### `CreateElem()` [NOstatic]
-- `CreateElem(LiveData obj)` - создает новый экземпляр класса **LiveDataElem **и через вызов `CreateId.CreaterId(obj)` назначает свободный в очереди id в поле _id только что созданного объекта.  [**public**, return **LiveDataElem**]
+- `CreateElem(LiveData obj)` - создает новый экземпляр класса **LiveDataElem** и через вызов **CreateId.CreaterId(obj)** назначает свободный в очереди id в поле _id только что созданного объекта.  [**public**, return **LiveDataElem**]
 - `CreateElem()` - создает пустой экземпляр класса `LiveDataElem` и возвращает его. [**public**, return **LiveDataElem**]
 
 ### `RemoveElem(LiveData obj, int id)`[NOstatic]
