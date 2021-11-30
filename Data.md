@@ -9,14 +9,10 @@
 - `CreateElement()` - создание элемента для GUI.
 - `CreateProj()` - Создает экземпляр класса для хранения элементов.
 - `RemoveElem()` - Удаляем объект по его ID в проекте.
+- `LoadProject()` - Загружает проект с файла.
+- `SaveProject()` - сохранение проекта.
+- `AddElement()` - добавление созданного элемента **CreateElement()** в проект.
 ***
-НЕ РЕАЛИЗОВАННО:
-
-- `GetInfo()` - с помощью перезагрузок ищем информацию в таблице по **схеме** или конкретному **элементу**.
-- `SetInfo()` - с помощью перезагрузок внесение изменений в схему или данные по объекту
-- `LoadProject()` - Загрузка сохранённого проекта проекта. 
-
-
 
 ## Подробнее о методах:
 ### `CreateProj()` [NOstatic]
@@ -25,31 +21,10 @@
 - `CreateProj()` - возвращает пустой экземпляр `LiveData`. [**public**, return **LiveData**]
 - `CreateProj(string nameprodject, object obj)` - Создает экземпляр класса `LiveData`. Заполняет поле `nameprodject` переданным string значением и добавляет в поле `_liveDataProjects` переданный объект, предварительно приводя его к типу **LiveDataElem**. [**public**, return **LiveData**]
 
-**Пример:**
-
-API.ApiData test = new API.ApiData();
-
-var h = test.CreateElem();
-
-h.name = "Array1";
-
-var s = test.CreateProj("Mangust", h);
-
-Console.WriteLine(s.nameproject);
-
-Console.WriteLine(s.LiveDataProjects[0].name);
-
-**На консоли будет:**
-
-`Mangust`
-
-`Array1`
-
-
-
 
 ### `CreateElem()` [NOstatic]
-создает экземпляр класса `LiveDataElem `и возвращает его. [**public**, return **LiveDataElem**]
+- `CreateElem(LiveData obj)` - создает новый экземпляр класса **LiveDataElem **и через вызов `CreateId.CreaterId(obj)` назначает свободный в очереди id в поле _id только что созданного объекта.  [**public**, return **LiveDataElem**]
+- `CreateElem()` - создает пустой экземпляр класса `LiveDataElem` и возвращает его. [**public**, return **LiveDataElem**]
 
 ### `RemoveElem(LiveData obj, int id)`[NOstatic]
 Нужно обязательно прокинуть экземпляр класса проекта. Далее метод ломится в класс `LiveData` => метод `RemoveEl(int id)`, он циклом проходит по всем элементам пока не найдет указанный id или не найдет. Далее возвращает bool true или exception (если элемента нет). [**public**, return **true** or **Exception**]
@@ -57,6 +32,17 @@ Console.WriteLine(s.LiveDataProjects[0].name);
 ### `AddElement(LiveData obj, LiveDataElem obj2)` [NOstatic]
 Добавляем указанный элемент в указанный объект. Ищет свободный id в переданном проекте (**obj**) через `CreateId.CreaterId(obj)` и назначает цифру `_id` в **obj2**.
 Далее обращается к методу проекта `AddEl()` добавляя элемент в поле `_listObjectFigure`.
+[**public**, return **bool** or **Exception**]
+
+### `LoadProject(string nameproject)` [NOstatic]
+Обращается внутренней "_магии_" BlackBox, конкретно к **WorkJson.LoadJson(nameproject**) прокидывая ему имя проекта которое хочет загрузить. Возвращает уже готовый **LiveData** экземпляр с загруженными полями и элементами.
+**Имеет Exception:** FileNotFoundException, InvalidOperationException, DirectoryNotFoundException.
+[**public**, return **LiveData** or **Exception**]
+
+###  `SaveProject(string nameproject, LiveData obj)` [NOstatic]
+Обращается к **WorkJson.SaveJson(nameproject, obj)** передавая имя проекта и объект **LiveData **. Файла далее сохраняется в JSON по имени проекта. 
+**Имеет Exception:** DirectoryNotFoundException, Exception.
+[**public**, return **bool** or **Exception**]
 
 
 ***
@@ -128,7 +114,8 @@ _string text { get; set; }_
 ### Методы:
 - `CheckDirectory()` - Проверяет есть ли папка project в директории где запускается exe файл. [**public**, return **bool**]
 - `CreateDirectoryProject(bool obj)` - Читает bool. Если прилетает false создает в папку "project" в директории рядом с exe. [**public**, return **bool**]
-
+- `GetNameFileProject()` - Возвращает имена всех файлов **БЕЗ расширения** хранящихся в папке .\project\. [**public**, return **string[]**] 
+- `CheckDublicateName(string namepj)` - Проверяет имена файлов на совпадения с указанным. [**public**, return **bool**]
 ***
 
 # Логика хранения:
