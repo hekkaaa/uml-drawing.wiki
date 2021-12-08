@@ -6,41 +6,22 @@
 # Библиотека API:
 ## Методы:
 
-- `CreateElement()` - создание элемента для GUI.
 - `CreateProj()` - Создает экземпляр класса для хранения элементов.
-- `RemoveElem()` - Удаляем объект по его ID в проекте.
 - `LoadProject()` - Загружает проект с файла.
 - `SaveProject()` - сохранение проекта.
-- `AddElement()` - добавление созданного элемента **CreateElement()** в проект.
 ***
 
 ## Подробнее о методах:
 ### `CreateProj()` [NOstatic]
-
-**Имеет 2 перегрузки:**
-- `CreateProj()` - возвращает пустой экземпляр `LiveData`. [**public**, return **LiveData**]
-- `CreateProj(string nameprodject, object obj)` - Создает экземпляр класса `LiveData`. Заполняет поле `nameprodject` переданным string значением и добавляет в поле `_liveDataProjects` переданный объект, предварительно приводя его к типу **LiveDataElem**. [**public**, return **LiveData**]
-
-
-### `CreateElem()` [NOstatic]
-- `CreateElem(LiveData obj)` - создает новый экземпляр класса **LiveDataElem** и через вызов **CreateId.CreaterId(obj)** назначает свободный в очереди id в поле _id только что созданного объекта.  [**public**, return **LiveDataElem**]
-- `CreateElem()` - создает пустой экземпляр класса `LiveDataElem` и возвращает его. [**public**, return **LiveDataElem**]
-
-### `RemoveElem(LiveData obj, int id)`[NOstatic]
-Нужно обязательно прокинуть экземпляр класса проекта. Далее метод ломится в класс `LiveData` => метод `RemoveEl(int id)`, он циклом проходит по всем элементам пока не найдет указанный id или не найдет. Далее возвращает bool true или exception (если элемента нет). [**public**, return **true** or **Exception**]
-
-### `AddElement(LiveData obj, LiveDataElem obj2)` [NOstatic]
-Добавляем указанный элемент в указанный объект. Ищет свободный id в переданном проекте (**obj**) через `CreateId.CreaterId(obj)` и назначает цифру `_id` в **obj2**.
-Далее обращается к методу проекта `AddEl()` добавляя элемент в поле `_listObjectFigure`.
-[**public**, return **bool** or **Exception**]
+- `CreateProj(string nameprodject)` - Создает экземпляр класса `LiveData`. Заполняет поле `nameprodject` переданным string значением и добавляет в поле `_liveDataProjects` переданный объект, предварительно приводя его к типу **LiveDataElem**. [**public**, return **LiveData**]
 
 ### `LoadProject(string nameproject)` [NOstatic]
-Обращается внутренней "_магии_" BlackBox, конкретно к **WorkJson.LoadJson(nameproject**) прокидывая ему имя проекта которое хочет загрузить. Возвращает уже готовый **LiveData** экземпляр с загруженными полями и элементами.
+Обращается внутренней "_магии_" BlackBox, конкретно к **WorkData.Load(string namefile)** прокидывая ему имя проекта которое хочет загрузить. Возвращает уже готовый **LiveData** экземпляр с загруженными полями и элементами.
 **Имеет Exception:** FileNotFoundException, InvalidOperationException, DirectoryNotFoundException.
 [**public**, return **LiveData** or **Exception**]
 
 ###  `SaveProject(string nameproject, LiveData obj)` [NOstatic]
-Обращается к **WorkJson.SaveJson(nameproject, obj)** передавая имя проекта и объект **LiveData **. Файла далее сохраняется в JSON по имени проекта. 
+Обращается к **WorkJson.SaveJson(nameproject, obj)** передавая имя проекта и объект **LiveData **. Файла далее сохраняется в UML бинарным файлом по имени проекта. 
 **Имеет Exception:** DirectoryNotFoundException, Exception.
 [**public**, return **bool** or **Exception**]
 
@@ -48,67 +29,45 @@
 ***
 
 # Библиотека BlackBOX
-Содержит классы для хранения экземпляров проекта, самого проекта в реальном времени, а так же классы для работы с сохранением и преобразованием в json.
+Содержит классы для хранения экземпляров проекта, самого проекта в реальном времени, а так же классы для работы с сохранением и преобразованием в бинарный файл.
 
 ## class `LiveData` [Nostatic]
 
-
 ### Поля:
 - public string nameproject { get; set; }
-- List<LiveDataElem> _liveDataProjects = new List<LiveDataElem> { };
+- List<LiveDataElem> _listObjectFigure = new List<LiveDataElem>;
 
 ### Перегрузки конструктора:
 - `public LiveData()` [**public**]
 - `public LiveData(string name, object obj)` - присваивает имя `nameproject `и добавляет **obj** в `_liveDataProjects `. [**public**]
+- `public LiveData(string name)` - присваивает имя nameproject.
 
 ### Свойства:
-- LiveDataProjects - обращается к `_liveDataProjects `.
-
-### Методы:
-- `RemoveEl(int id)` - удаляет по указанному ID элемент в экземпляре проекта. Возвращает **true** или **Exception**. Вызывается из `ApiData.RemoveElem(LiveData obj, int id)`. [**internal**, return **bool**]
+- ListObjectFigure - обращается к `_listObjectFigure`.
 
 ## class `LiveDataElem` [Nostatic]
 ***
-### Поля:
+### Свойства\Поля:
 
-_public int id { get; set; }_
+public int _id { get; set; }
+public Color _penColor { get; set; }
+public string CompName { get; set; }
+public float _penWidth { get; set; }
+...
+Их там очень много.
 
-_public string name { get; set; }_
-
-_public Type type { get; set; }_
-
-_public double lenX { get; set; }_
-
-_public double lenY { get; set; }_
-
-_double widthX { get; set; }_
-
-_double heightX { get; set; }_
-
-_double widthY { get; set; }_
-
-_double heightY { get; set; }_
-
-_Type backcolor { get; set; }_
-
-_Type fontcolor { get; set; }_
-
-_int thickness { get; set; }_
-
-_Type typefont { get; set; }_
-
-_string text { get; set; }_
+### Внутренний класс 
+class SerializableGraphicPath : ISerializable [**public**]
+### Методы **SerializableGraphicPath**
+-  SerializableGraphicPath(SerializationInfo info, StreamingContext context) [**private**]
+- GetObjectData(SerializationInfo info, StreamingContext context) [**public void** ]
 
 
-## class `WorkJson` [static]
+## class `WorkData` [static]
 ### Методы:
-- `LoadJson(string namefile)` -  принимает название файла который нужно прочитать и распарсить. [**internal**, return **LiveData**]
-- `SaveJson(LiveData obj)` -  принимает объект текущего проекта, проходит циклом ко листу хранящимся в тем объектам и сохраняет это все в JSON файл [**internal**, return **LiveData**]
+- `Load(string namefile)` -  принимает название файла который нужно прочитать и распарсить. [**internal**, return **LiveData**]
+- `Save(string namefile, List<LiveDataElem> components)` -  принимает список подготовленных объектов текущего проекта и делает сериализацию (Serialize) в файл в качестве бинарного файла с указанным названием **namefile** с расширением .uml[**internal**, return **LiveData**]
 
-
-## class `CreateId` [static]
-### Методы:
-- `CreaterId(LiveData obj)` - принимает объект с которого нужно узнать свободный id. Обращается к последнему хранимой фигуре в переданном классе obj, смотрит его _id и просто делает +1 присваивая новому элементу эту цифру. [**internal**, return **LiveData**]
 
 ## class `SystemFiles` [static]
 ### Методы:
@@ -119,7 +78,7 @@ _string text { get; set; }_
 ***
 
 # Логика хранения:
-Создается файла project при создании первого проекта рядом с exe файлом. _name_project1.json_ (имя файла и есть имя проекта).
+Создается файла project при создании первого проекта рядом с exe файлом. _name_project1.uml_ (имя файла и есть имя проекта).
 Путь читается через запрос к классу .NET **Directory.GetCurrentDirectory()**. Полная реализация осуществлена в методе **CheckDirectory()** класса **SystemFiles**.
 
 
