@@ -5,6 +5,7 @@
 - `CheckSymb(string name)` - проверяет есть ли в string символы _'*', '\\', '/', ':', '?', '<', '>', '|'_ [**public**, return **bool**]
 ### Метод формы текстового редактора
 ### Метод формы редактора цвета
+### Методы меню
 ### Методы вызова диалоговых окон
 * `private void exitToolStripMenuItem_Click(object sender, EventArgs e)`
 * `private void createProjectToolStripMenuItem_Click(object sender, EventArgs e)`
