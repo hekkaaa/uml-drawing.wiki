@@ -44,3 +44,28 @@ class CreateForm : Form
 
 ## Окна текстового редактора
 ## Класс MyBoxControl
+### Поля
+- private Handler _handler;
+- private Component _selectedFigure;
+- private Component _draggedFigure;
+- public event EventHandler SelectedChanged;
+- public List<Marker> Markers = new List<Marker>();
+- private readonly Pen _selectRectPen;
+- private Point _startDragPoint;
+### Методы
+- `OnPaint()`
+- `Draw()`
+- `OnMouseDown()`
+- `CreateMarkers()`
+- `UpdateMarkers()`
+- `OnMouseMove()`
+- `CalcAutoScrollPosition()`
+- `OnMouseUp()`
+- `FindFigureByPoint()`
+- `AddFigure<FigureType>()`
+- `SelectedBringToFront()`
+- `SelectedSendToBack()`
+- `SelectedAddLedgeLine()`
+- `SelectedDelete()`
+- `GetImage()`
+- `OnKeyUp()`
